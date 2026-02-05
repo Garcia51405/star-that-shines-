@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Heidi 💙</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: black;
+  overflow: hidden;
+  color: #9ecbff;
+}
+
+/* Starfield */
+#stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/9aK0R0v.png');
+  background-size: cover;
+  z-index: -1;
+  animation: floatStars 40s linear infinite;
+}
+
+@keyframes floatStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* Intro text */
+.fade-text {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  font-size: 2rem;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+/* Valentine question */
+#valentine-section {
+  display: none;
+  text-align: center;
+  margin-top: 20%;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #7ed957;
+}
+
+#noBtn {
+  background: #ff6b6b;
+  position: absolute;
+}
+
+/* Heart scene */
+#heart-scene {
+  display: none;
+  text-align: center;
+  margin-top: 15%;
+  color: #ff9ecb;
+}
+
+.heart {
+  width: 120px;
+  height: 120px;
+  background: #ff6b9c;
+  position: relative;
+  margin: 0 auto 20px auto;
+  transform: rotate(-45deg);
+  animation: pulse 1.5s infinite;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  width: 120px;
+  height: 120px;
+  background: #ff6b9c;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart:before {
+  top: -60px;
+  left: 0;
+}
+
+.heart:after {
+  left: 60px;
+  top: 0;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1) rotate(-45deg); }
+  50% { transform: scale(1.1) rotate(-45deg); }
+  100% { transform: scale(1) rotate(-45deg); }
+}
+
+/* Date + food + flowers */
+#date-section, #food-section, #flowers-section {
+  display: none;
+  text-align: center;
+  margin-top: 15%;
+}
+
+.choice-btn {
+  background: #9ecbff;
+  margin: 10px;
+}
+
+#flowers-img {
+  width: 350px;
+  animation: bloom 3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes bloom {
+  to { opacity: 1; transform: scale(1.05); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- Intro messages -->
+<div id="msg1" class="fade-text">Hey bum... I hope Heidi's reading this.<br>Yeah you — Heidi Araid Rodriguez Ramirez.</div>
+<div id="msg2" class="fade-text">Regardless of our situation, I hope you know something.<br>I'm a really big fan of you.<br>With quite the crush on you... maybe one that's a little too much at times.</div>
+<div id="msg3" class="fade-text">Truly... thank you.<br>For every day we've shared.<br>The good, the bad, and the messy.<br>Thank you for giving me the time and chance to get to know you — and to keep getting to know you.</div>
+<div id="msg4" class="fade-text">I'm lucky you have the patience to put up with me.<br>No matter the distance or the separation... you shine like a star.<br>And with just one glance, you still put me in a state of awe and admiration.</div>
+
+<!-- Valentine question -->
+<div id="valentine-section">
+  <h1>Will you be my Valentine?</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<!-- Heart scene -->
+<div id="heart-scene">
+  <div class="heart"></div>
+  <h2>I'm really glad you said yes.</h2>
+</div>
+
+<!-- Date choices -->
+<div id="date-section">
+  <h2>What kind of date should we go on?</h2>
+  <button class="choice-btn" onclick="showFood()">Movie Night</button>
+  <button class="choice-btn" onclick="showFood()">Stargazing</button>
+  <button class="choice-btn" onclick="showFood()">Cozy Indoor Date</button>
+</div>
+
+<!-- Food choices -->
+<div id="food-section">
+  <h2>What should we eat?</h2>
+  <button class="choice-btn" onclick="showFlowers()">Pizza</button>
+  <button class="choice-btn" onclick="showFlowers()">Sushi</button>
+  <button class="choice-btn" onclick="showFlowers()">Tacos</button>
+</div>
+
+<!-- Flowers ending -->
+<div id="flowers-section">
+  <img id="flowers-img" src="https://i.imgur.com/5ZQ5ZQF.png">
+  <h2>For you, Heidi 💙</h2>
+</div>
+
+<script>
+/* Intro sequence */
+const messages = ["msg1", "msg2", "msg3", "msg4"];
+let index = 0;
+
+function showNextMessage() {
+  if (index > 0) document.getElementById(messages[index - 1]).style.opacity = 0;
+
+  if (index < messages.length) {
+    const msg = document.getElementById(messages[index]);
+    msg.style.opacity = 1;
+    index++;
+    setTimeout(showNextMessage, 5000);
+  } else {
+    setTimeout(() => {
+      document.getElementById("valentine-section").style.display = "block";
+    }, 2000);
+  }
+}
+
+showNextMessage();
+
+/* Valentine logic */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+});
+
+document.getElementById("yesBtn").onclick = () => {
+  document.getElementById("valentine-section").style.display = "none";
+  document.getElementById("heart-scene").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("heart-scene").style.display = "none";
+    document.getElementById("date-section").style.display = "block";
+  }, 4000);
+};
+
+/* Date → Food → Flowers */
+function showFood() {
+  document.getElementById("date-section").style.display = "none";
+  document.getElementById("food-section").style.display = "block";
+}
+
+function showFlowers() {
+  document.getElementById("food-section").style.display = "none";
+  document.getElementById("flowers-section").style.display = "block";
+}
+</script>
+
+</body>
+</html>
